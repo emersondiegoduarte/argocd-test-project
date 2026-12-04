@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: argocd-test-project:0.0.1
+          image: argocd-test-project:latest
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
