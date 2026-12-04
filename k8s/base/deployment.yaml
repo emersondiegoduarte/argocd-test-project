@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-test-project
+  labels:
+    app: argocd-test-project
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: argocd-test-project
+  template:
+    metadata:
+      labels:
+        app: argocd-test-project
+    spec:
+      containers:
+        - name: app
+          image: argocd-test-project:0.0.1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: APP_OWNER_NAME
+              value: "Diego Dias"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 512Mi
+          startupProbe:
+            httpGet:
+              path: /hello
+              port: http
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            httpGet:
+              path: /hello
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /hello
+              port: http
+            periodSeconds: 20

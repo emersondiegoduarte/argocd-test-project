@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: argocd-test-project
+  labels:
+    app: argocd-test-project
+spec:
+  type: ClusterIP
+  selector:
+    app: argocd-test-project
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
