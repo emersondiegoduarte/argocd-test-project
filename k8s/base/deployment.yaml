@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: argocd-test-project
+  namespace: argocd-test-project
   labels:
     app: argocd-test-project
 spec:
