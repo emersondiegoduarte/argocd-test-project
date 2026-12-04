@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: argocd-test-project
+  namespace: argocd-test-project
+  labels:
+    app: argocd-test-project
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: argocd-test-project.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: argocd-test-project
+                port:
+                  name: http
+                  containerPort: 8080
