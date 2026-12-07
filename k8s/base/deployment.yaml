@@ -18,7 +18,7 @@ spec:
       containers:
         - name: app
           image: emersondiegoduarte/argocd-test-project:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           ports:
             - name: http
               containerPort: 8080
