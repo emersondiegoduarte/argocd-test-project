@@ -18,5 +18,3 @@ spec:
                 name: argocd-test-project
                 port:
                   name: http
-                  containerPort: 8080
-
