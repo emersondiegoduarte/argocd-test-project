@@ -19,3 +19,4 @@ spec:
                 port:
                   name: http
                   containerPort: 8080
+
