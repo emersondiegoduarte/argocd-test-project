@@ -5,11 +5,15 @@ metadata:
   namespace: argocd-test-project
   labels:
     app: argocd-test-project
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
+    alb.ingress.kubernetes.io/healthcheck-path: /hello
 spec:
-  ingressClassName: nginx
+  ingressClassName: alb
   rules:
-    - host: argocd-test-project.local
-      http:
+    - http:
         paths:
           - path: /
             pathType: Prefix
