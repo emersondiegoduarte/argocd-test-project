@@ -8,4 +8,4 @@ resources:
   - ingress.yaml
 images:
   - name: emersondiegoduarte/argocd-test-project
-    newTag: latest # atualizado automaticamente pelo workflow CI
+    newTag: 69a965f # atualizado automaticamente pelo workflow CI
