@@ -1,6 +1,6 @@
 target/
 .idea/
 .git/
-k8s/
+gitops/
 *.iml
 HELP.md
