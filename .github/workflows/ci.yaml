@@ -32,6 +32,21 @@ jobs:
           java-version: "25"
           cache: maven
 
+      - name: Cache da distribuição do Maven (mvnw)
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/wrapper
+          key: mvnw-${{ hashFiles('.mvn/wrapper/maven-wrapper.properties') }}
+
+      - name: Baixa o Maven (com retry)
+        run: |
+          for attempt in 1 2 3; do
+            ./mvnw -B -v && exit 0
+            echo "Falha no download do Maven (tentativa ${attempt}), tentando de novo..."
+            sleep $((attempt * 10))
+          done
+          exit 1
+
       - name: Testes
         run: ./mvnw -B verify
 
