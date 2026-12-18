@@ -22,4 +22,9 @@ public class HelloController {
     public String hello2() {
         return "Olá, " + ownerName + " @";
     }
+
+    @GetMapping("/hello3")
+    public String hello3() {
+        return "Olá, " + ownerName + " @! + Mel";
+    }
 }
