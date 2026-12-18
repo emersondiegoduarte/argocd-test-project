@@ -6,3 +6,6 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
+images:
+  - name: emersondiegoduarte/argocd-test-project
+    newTag: latest # atualizado automaticamente pelo workflow CI
